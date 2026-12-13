@@ -23,7 +23,7 @@ services:
     plan: free
     rootDir: frontend
     buildCommand: >-
-      npm ci && NEXT_PUBLIC_API_URL=https://signal-messaging-platform-api-amanarora1506.onrender.com
-      NEXT_PUBLIC_WS_URL=wss://signal-messaging-platform-api-amanarora1506.onrender.com/ws
+      npm ci && NEXT_PUBLIC_API_URL=https://signal-messaging-platform-api.onrender.com
+      NEXT_PUBLIC_WS_URL=wss://signal-messaging-platform-api.onrender.com/ws
       npm run build
     startCommand: npm run start -- --hostname 0.0.0.0
