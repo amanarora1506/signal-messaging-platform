@@ -125,9 +125,17 @@ npm run build
 
 The backend test fixture drops and recreates `backend/data/test.db`; do not point that test database URL at user data.
 
-## Deployment notes
+## Deployment
 
-The source repository is public. The application has not been deployed yet. When deployment is configured, set the frontend's `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_WS_URL` to the deployed API (use `wss://` for secure WebSockets), and configure backend `SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS`, and `FIXED_OTP` for the target environment. SQLite requires persistent storage. The current WebSocket connection manager is in memory, so the backend must run as one instance unless the existing architecture is deliberately changed and approved. Run the seed command once against the deployment database. These are deployment instructions, not a claim that deployment has been performed.
+The application is deployed as two Render Free web services from the root `render.yaml` Blueprint:
+
+- Frontend: https://signal-messaging-platform-amanarora1506.onrender.com
+- FastAPI backend: https://signal-messaging-platform-api.onrender.com
+- Backend health check: https://signal-messaging-platform-api.onrender.com/health
+
+The Blueprint builds the Next.js frontend with `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_WS_URL` pointing to the backend, and configures backend CORS for the frontend origin. Render generates `SECRET_KEY`; `FIXED_OTP` is `123456`. The backend Docker image runs `seed.py` on startup, creating the demo accounts and sample conversations when the database is empty. Demo login: `alice` / `password123` (the other seeded accounts use the same password).
+
+Both services use Render's Free plan. Free services can spin down after 15 minutes without inbound traffic and may take about a minute to wake on the next request. The backend uses SQLite on Render's ephemeral filesystem; user-created database changes can be lost when the service restarts, spins down, or redeploys. Seeded demo data is recreated at startup. This deployment is suitable for demonstration, but it does not provide durable message storage. The WebSocket connection manager is in memory, so the backend must run as one instance.
 
 ## Assumptions and limitations
 
@@ -143,4 +151,4 @@ The source repository is public. The application has not been deployed yet. When
 ## Submission links
 
 - Public GitHub repository: https://github.com/amanarora1506/signal-messaging-platform
-- Hosted demo: not yet deployed.
+- Hosted demo: https://signal-messaging-platform-amanarora1506.onrender.com
