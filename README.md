@@ -127,7 +127,7 @@ The backend test fixture drops and recreates `backend/data/test.db`; do not poin
 
 ## Deployment notes
 
-No public repository or hosted demo is currently published. When deployment is separately approved, configure the frontend's `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_WS_URL` to the deployed API (use `wss://` for secure WebSockets), and configure backend `SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS`, and `FIXED_OTP` for the target environment. SQLite requires persistent storage. The current WebSocket connection manager is in memory, so the backend must run as one instance unless the existing architecture is deliberately changed and approved. Run the seed command once against the deployment database. These are deployment instructions, not a claim that deployment has been performed.
+The source repository is public. The application has not been deployed yet. When deployment is configured, set the frontend's `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_WS_URL` to the deployed API (use `wss://` for secure WebSockets), and configure backend `SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS`, and `FIXED_OTP` for the target environment. SQLite requires persistent storage. The current WebSocket connection manager is in memory, so the backend must run as one instance unless the existing architecture is deliberately changed and approved. Run the seed command once against the deployment database. These are deployment instructions, not a claim that deployment has been performed.
 
 ## Assumptions and limitations
 
@@ -142,5 +142,5 @@ No public repository or hosted demo is currently published. When deployment is s
 
 ## Submission links
 
-- Public GitHub repository: not yet published.
+- Public GitHub repository: https://github.com/amanarora1506/signal-messaging-platform
 - Hosted demo: not yet deployed.
