@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: signal-messaging-platform-api-amanarora1506
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////app/data/signal.db
+      - key: CORS_ORIGINS
+        value: https://signal-messaging-platform-amanarora1506.onrender.com
+      - key: FIXED_OTP
+        value: "123456"
+
+  - type: web
+    name: signal-messaging-platform-amanarora1506
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: >-
+      npm ci && NEXT_PUBLIC_API_URL=https://signal-messaging-platform-api-amanarora1506.onrender.com
+      NEXT_PUBLIC_WS_URL=wss://signal-messaging-platform-api-amanarora1506.onrender.com/ws
+      npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0
